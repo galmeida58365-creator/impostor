@@ -132,6 +132,30 @@ h2 svg{width:22px;height:22px;color:var(--yel)}
 .out .st{color:var(--mut);font-weight:800;opacity:0;transition:.4s .3s;max-width:320px}.out.on .st{opacity:1}
 .win{font:400 26px 'Lilita One';padding:8px 18px;border-radius:14px;margin-bottom:6px}
 .win.g{background:#2ed57322;color:var(--grn)}.win.r{background:#ff475722;color:var(--red)}
+.vrd{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:900;font-size:13px;color:var(--mut)}
+.vrd.tie{background:#ff475722;border-color:var(--red);color:var(--red)}
+.vc{display:flex;flex-direction:column;gap:10px}
+.vr{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:10px 10px 10px 12px;transition:.15s}
+.vr.has{border-color:var(--red)}
+.vr.off{opacity:.35}
+.vr .av{width:40px;height:40px;flex:none;font-size:19px}
+.vr .tn{flex:1;font-weight:900;font-size:17px;overflow-wrap:anywhere}.vr .tn small{display:block;color:var(--mut);font-size:12px}
+.cnt{display:flex;align-items:center;gap:6px}
+.cnt button{width:46px;height:46px;border-radius:14px;background:var(--line);font:400 26px 'Lilita One';display:grid;place-items:center}
+.cnt button.p{background:var(--red);color:#fff}
+.cnt button:disabled{opacity:.3}
+.cnt span{min-width:34px;text-align:center;font:400 28px 'Lilita One'}
+.vsum{text-align:center;color:var(--mut);font-weight:800}
+.tl{display:flex;flex-direction:column;gap:10px}
+.tr{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.tr.top{border-color:var(--red)}
+.tr .av{width:38px;height:38px;flex:none;font-size:18px}
+.tr .tn{flex:1;font-weight:900}
+.tr .tb{height:8px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.tr .tb i{display:block;height:100%;border-radius:9px;background:var(--yel);width:0;transition:width .7s ease}
+.tr.top .tb i{background:var(--red)}
+.tr .tc{font:400 28px 'Lilita One';min-width:44px;text-align:right}
+.tr small{display:block;color:var(--mut);font-size:12px;font-weight:800}
 .skip{align-self:center;color:var(--mut);font-weight:800;text-decoration:underline;padding:12px;min-height:44px}
 .pop{display:none;position:fixed;inset:0;background:#000b;z-index:9;align-items:center;justify-content:center;padding:20px}
 .pop.on{display:flex}
@@ -225,9 +249,16 @@ h2 svg{width:22px;height:22px;color:var(--yel)}
 
 <!-- VOTACAO -->
 <section class="scr" id="s-vote">
-  <div class="vh"><h1 style="font-size:36px">Quem é o <b>impostor?</b></h1><p>Votem e toquem em quem foi o mais votado</p></div>
-  <div class="vg" id="vg"></div>
+  <div class="vh"><small id="vrd" class="vrd"></small><h1 style="font-size:34px;margin-top:8px">Quem é o <b>impostor?</b></h1><p id="vsub"></p></div>
+  <div class="vc" id="vg"></div>
+  <p class="vsum" id="vsum"></p>
   <button class="skip" id="vrev">Pular votação e revelar o impostor</button>
+</section>
+
+<!-- CONTAGEM -->
+<section class="scr" id="s-tally">
+  <div class="vh"><h1 style="font-size:36px" id="tt1">Resultado</h1><p id="tt2"></p></div>
+  <div class="tl" id="tl"></div>
 </section>
 
 <!-- EXPULSO -->
@@ -385,16 +416,42 @@ $('tp').onclick=()=>{if(tLeft){tRun=!tRun;drawT()}};
 $('tz').onclick=()=>{tLeft=S.time;tRun=true;drawT()};
 const impsLeft=()=>G.imps.filter(j=>!G.out.includes(j)).length;
 const innLeft=()=>S.players.length-G.out.length-impsLeft();
-function showVote(){
-  G.sel=null;
-  $('vg').innerHTML=S.players.map((p,i)=>{const o=G.out.includes(i);return `<button class="vp" data-v="${i}" ${o?'disabled':''}><span class="av" style="background:${COL[i%COL.length]}">${esc(p[0].toUpperCase())}</span>${esc(p)}${o?`<small>${G.imps.includes(i)?'impostor pego':'inocente'}</small>`:''}</button>`}).join('');
-  voteBar();show('s-vote');
+// votacao: cada jogador vivo vota na sua vez; empate -> desempate so entre os empatados
+const alive=()=>S.players.map((_,i)=>i).filter(i=>!G.out.includes(i));
+function showVote(cands){
+  G.V={tie:!!cands,cands:cands||alive(),votes:{}};
+  renderVotes();show('s-vote');
 }
-function voteBar(){
-  bar(`<button class="big ghost" id="vback" aria-label="Voltar">${ico('i-back')}</button><button class="big red" id="expel" ${G.sel===null?'disabled':''}>${G.sel===null?'Escolham alguém':'Expulsar '+esc(S.players[G.sel])}</button>`);
+function renderVotes(){
+  const V=G.V,tot=Object.values(V.votes).reduce((a,b)=>a+b,0),vivos=alive().length;
+  $('vrd').className='vrd'+(V.tie?' tie':'');
+  $('vrd').textContent=V.tie?'Desempate':'Votação';
+  $('vsub').textContent=V.tie?`Só vale voto em ${V.cands.map(i=>S.players[i]).join(' ou ')}. Contem de novo os votos.`:'Contem os votos da roda e marquem quantos cada um recebeu';
+  $('vg').innerHTML=S.players.map((p,i)=>{
+    const o=G.out.includes(i),nc=!V.cands.includes(i),n=V.votes[i]||0;
+    const tag=o?(G.imps.includes(i)?'impostor pego':'expulso'):nc?'fora do desempate':'';
+    return `<div class="vr${o||nc?' off':''}${n?' has':''}"><span class="av" style="background:${COL[i%COL.length]}">${esc(p[0].toUpperCase())}</span><div class="tn">${esc(p)}${tag?`<small>${tag}</small>`:''}</div>${o||nc?'':`<div class="cnt"><button data-m="${i}" aria-label="Tirar voto de ${esc(p)}" ${n?'':'disabled'}>−</button><span>${n}</span><button class="p" data-p="${i}" aria-label="Dar voto pra ${esc(p)}" ${tot>=vivos?'disabled':''}>+</button></div>`}</div>`}).join('');
+  $('vsum').textContent=`${tot} de ${vivos} votos marcados`;
+  bar(`<button class="big ghost" id="vback" aria-label="Voltar">${ico('i-back')}</button><button class="big red" id="count" ${tot?'':'disabled'}>${ico('i-vote')}Ver resultado</button>`);
 }
-$('vg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;G.sel=+b.dataset.v;
-  document.querySelectorAll('.vp').forEach(x=>x.classList.toggle('sel',x===b));voteBar()};
+$('vg').onclick=e=>{const b=e.target.closest('[data-p],[data-m]');if(!b||b.disabled)return;const V=G.V;
+  if(b.dataset.p!==undefined)V.votes[b.dataset.p]=(V.votes[b.dataset.p]||0)+1;else V.votes[b.dataset.m]--;
+  try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}
+  renderVotes()};
+function showTally(){
+  const V=G.V,rows=V.cands.map(i=>[i,V.votes[i]||0]).sort((a,b)=>b[1]-a[1]);
+  const max=rows.length?rows[0][1]:0,top=rows.filter(r=>r[1]===max&&max>0).map(r=>r[0]);
+  $('tt1').textContent=V.tie?'Resultado do desempate':'Resultado da votação';
+  let msg,btn;
+  if(top.length===1){G.sel=top[0];msg=`${S.players[top[0]]} foi o mais votado.`;btn=`<button class="big red" id="expel">${ico('i-imp')}Expulsar ${esc(S.players[top[0]])}</button>`}
+  else if(!top.length){msg='Ninguém recebeu voto. Ninguém sai.';btn=`<button class="big" id="vback">${ico('i-back')}Voltar pra discussão</button>`}
+  else if(!V.tie){G.tieC=top;msg=`Empate entre ${top.map(i=>S.players[i]).join(' e ')}! Agora tem desempate, só dá pra votar neles.`;btn=`<button class="big red" id="tiebreak">${ico('i-vote')}Desempate</button>`}
+  else{msg='Empatou de novo! Ninguém sai nessa rodada.';btn=`<button class="big" id="vback">${ico('i-back')}Voltar pra discussão</button>`}
+  $('tt2').textContent=msg;
+  $('tl').innerHTML=rows.map(([i,n])=>`<div class="tr${top.includes(i)?' top':''}"><span class="av" style="background:${COL[i%COL.length]}">${esc(S.players[i][0].toUpperCase())}</span><div class="tn">${esc(S.players[i])}<div class="tb"><i data-w="${max?n/max*100:0}"></i></div></div><div class="tc">${n}<small>voto${n===1?'':'s'}</small></div></div>`).join('');
+  bar(btn);show('s-tally');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.tb i').forEach(x=>x.style.width=x.dataset.w+'%')));
+}
 $('vrev').onclick=()=>ask('Revelar o impostor agora?',showRes);
 function expel(){
   const i=G.sel,imp=G.imps.includes(i);G.out.push(i);
@@ -434,8 +491,10 @@ $('bar').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return
   else if(b.id==='next'){if(G.i<S.players.length-1){G.i++;showPass()}else startPlay()}
   else if(b.id==='reveal')ask('Revelar o impostor agora?',showRes);
   else if(b.id==='vote'||b.id==='tovote')showVote();
+  else if(b.id==='count')showTally();
+  else if(b.id==='tiebreak')showVote(G.tieC);
   else if(b.id==='vback')startPlayBack();
-  else if(b.id==='expel')ask(`Expulsar ${S.players[G.sel]}?`,expel);
+  else if(b.id==='expel')expel();
   else if(b.id==='final')showRes();
   else if(b.id==='quit')ask('Sair da partida e voltar pra configuração?',()=>{clearInterval(tInt);show('s-setup');renderSetup()});
   else if(b.id==='again')newGame();
@@ -445,7 +504,7 @@ window.onAndroidBack=()=>{
   if($('pop').classList.contains('on')){$('pop').classList.remove('on');return true}
   if($('s-setup').classList.contains('on'))return false;
   if($('s-res').classList.contains('on')){show('s-setup');renderSetup();return true}
-  if($('s-vote').classList.contains('on')){startPlayBack();return true}
+  if($('s-vote').classList.contains('on')||$('s-tally').classList.contains('on')){ask('Cancelar a votação e voltar pra discussão?',startPlayBack);return true}
   if($('s-out').classList.contains('on'))return true;
   ask('Sair da partida e voltar pra configuração?',()=>{clearInterval(tInt);show('s-setup');renderSetup()});return true;
 };
