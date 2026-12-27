@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "rooms": {
+      "$code": {
+        ".read": true,
+        ".write": "$code.matches(/^[A-Z]{4}$/)"
+      }
+    },
+    "chats": {
+      "$code": {
+        ".read": true,
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        "$msg": {
+          ".validate": "newData.child('t').isString() && newData.child('t').val().length <= 200"
+        }
+      }
+    }
+  }
+}
