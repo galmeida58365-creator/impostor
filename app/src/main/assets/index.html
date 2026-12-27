@@ -164,6 +164,71 @@ h2 svg{width:22px;height:22px;color:var(--yel)}
 .pop p{font-weight:800;margin:0 0 18px;font-size:18px}
 .pop .bx{display:flex;gap:10px}.pop .bx button{flex:1;height:52px;border-radius:14px;font:400 19px 'Lilita One';background:var(--line)}
 .pop .bx button.y{background:var(--red);color:#fff}
+/* inicio + online */
+[hidden]{display:none!important}
+.modes{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:18px;transition:transform .1s}
+.mode:active{transform:scale(.98)}
+.mode .ic{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--bg)}
+.mode .ic svg{width:32px;height:32px}
+.mode b{font:400 23px/1.1 'Lilita One';display:block}
+.mode small{color:var(--mut);font-weight:700;font-size:14px}
+.inp{width:100%;height:54px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:800 18px Nunito,sans-serif;padding:0 14px;outline:none;user-select:text;-webkit-user-select:text}
+.inp:focus{border-color:var(--yel)}
+.inp.code{text-transform:uppercase;letter-spacing:6px;font:400 26px 'Lilita One';text-align:center}
+.lbl{display:block;color:var(--mut);font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;margin:0 0 8px}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-weight:900;font-size:13px}.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+.jrow{display:flex;gap:8px}.jrow .inp{flex:1}
+.jrow button{flex:none;height:54px;padding:0 18px;border-radius:14px;background:var(--yel);color:#1a1400;font:400 20px 'Lilita One'}
+.jrow button:disabled{background:var(--line);color:var(--mut)}
+.link{align-self:center;color:var(--yel);font-weight:900;padding:10px;min-height:44px}
+.roomc{text-align:center}
+.roomc small{color:var(--mut);font-weight:900;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}
+.roomc .cd{font:400 64px/1 'Lilita One';letter-spacing:10px;color:var(--yel);margin:6px 0 10px;padding-left:10px}
+.roomc button{height:44px;padding:0 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-weight:900;display:inline-flex;gap:8px;align-items:center}
+.roomc button svg{width:18px;height:18px}
+.tag{font-size:11px;font-weight:900;color:var(--mut);background:var(--panel);border-radius:99px;padding:2px 7px;margin-right:4px}
+.sum{color:var(--mut);font-weight:700;line-height:1.7}.sum b{color:var(--ink)}
+.edit{margin-left:auto;font:800 14px Nunito,sans-serif;color:var(--yel);padding:8px 10px;border-radius:10px;background:var(--bg)}
+.win.n{background:#ffd23f22;color:var(--yel)}
+#s-chat.on{height:calc(100vh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom));gap:10px}
+.chead{display:flex;align-items:center;gap:10px}
+.tpill{font:400 26px/1 'Lilita One';background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 12px;min-width:92px;text-align:center}
+.tpill.low{color:var(--red);border-color:var(--red)}
+.chead .ph{flex:1;font-weight:900;line-height:1.2}.chead .ph small{display:block;color:var(--mut);font-size:13px}
+.peekb{height:44px;padding:0 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-weight:900;font-size:14px;display:flex;gap:6px;align-items:center;touch-action:none}
+.peekb svg{width:18px;height:18px;color:var(--yel)}
+.agree{display:flex;gap:8px}
+.agree button{flex:1;min-height:46px;border-radius:14px;background:var(--panel);border:2px solid var(--line);font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;padding:4px 8px}
+.agree button svg{width:18px;height:18px;flex:none}
+.agree button.on{border-color:var(--yel);background:#ffd23f1a;color:var(--yel)}
+.agree button.r.on{border-color:var(--red);background:#ff47571a;color:var(--red)}
+.ordr{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.ordr::-webkit-scrollbar{display:none}
+.ordr .pl{flex:none;font-size:14px;padding:3px 10px 3px 3px}.ordr .av{width:24px;height:24px;font-size:13px}
+.ordr .pl.x{opacity:.35;text-decoration:line-through}
+.banner{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:10px 12px;text-align:center;color:var(--mut);font-weight:800;font-size:14px}
+.msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px;-webkit-overflow-scrolling:touch}
+.m{max-width:84%;align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:6px 12px 8px;user-select:text;-webkit-user-select:text}
+.m.me{align-self:flex-end;background:#ffd23f18;border-color:#ffd23f50;border-radius:16px 16px 4px 16px}
+.m b{display:block;font-size:13px;font-weight:900}
+.m span{font-weight:700;overflow-wrap:anywhere}
+.m.sys{align-self:center;background:none;border:0;color:var(--mut);font-weight:800;font-size:13px;text-align:center;padding:2px 8px;max-width:95%}
+.comp{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none;justify-content:center;z-index:6}
+.comp.on{display:flex}
+.comp form{width:100%;max-width:488px;display:flex;gap:8px}
+.comp .inp{height:52px;font-size:16px}
+.comp button{width:52px;height:52px;border-radius:14px;background:var(--yel);color:#1a1400;display:grid;place-items:center;flex:none}
+.comp button svg{width:24px;height:24px}
+.comp input:disabled,.comp button:disabled{opacity:.4}
+.pk{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000d;z-index:9;padding:20px}
+.pk.on{display:flex}
+.pk .sec{position:relative;inset:auto;width:min(88vw,380px);min-height:280px;justify-content:center}
+.vtop{display:flex;align-items:center;gap:10px}.vtop .vh{flex:1;text-align:left}
+.vp[aria-disabled]{pointer-events:none}
+.vskip{align-self:center;height:48px;padding:0 22px;border-radius:14px;border:2px solid var(--line);background:var(--panel);font-weight:900;color:var(--mut)}
+.vskip.sel{border-color:var(--yel);color:var(--yel);background:#ffd23f14}
+.ores .out{min-height:0;padding:10px 0}
+.rt{text-align:center;color:var(--mut);font-weight:800;min-height:22px}
 </style>
 </head>
 <body>
@@ -201,14 +266,81 @@ h2 svg{width:22px;height:22px;color:var(--yel)}
 <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2l2 3 3.5-1 .5 3.5 3.5 1-1.5 3.5 1.5 3.5-3.5 1-.5 3.5-3.5-1-2 3-2-3-3.5 1-.5-3.5L3 15.5 4.5 12 3 8.5l3.5-1L7 4l3.5 1z"/></symbol>
 <symbol id="i-redo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
 <symbol id="i-shuf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3c5 0 7 10 12 10h3M3 17h3c2 0 3.5-1.5 4.5-3.5M14 9.5C15 8 16.5 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 17-3-7z"/><path d="M11 14l9-10"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
 </defs>
 </svg>
 
 <div class="app">
-<!-- CONFIG -->
-<section class="scr on" id="s-setup">
-  <div class="hero"><svg><use href="#mask"/></svg><div><h1>Quem é o <b>impostor?</b></h1><p class="sub">Configure e passe o celular</p></div></div>
+<!-- INICIO -->
+<section class="scr on" id="s-home">
+  <div class="hero"><svg><use href="#mask"/></svg><div><h1>Quem é o <b>impostor?</b></h1><p class="sub">Escolha como vão jogar</p></div></div>
+  <div class="modes">
+    <button class="mode" id="h-local"><span class="ic" style="color:var(--yel)"><svg><use href="#i-phone"/></svg></span><span><b>Passar o celular</b><small>Todo mundo junto, num celular só</small></span></button>
+    <button class="mode" id="h-online"><span class="ic" style="color:var(--grn)"><svg><use href="#i-wifi"/></svg></span><span><b>Online</b><small>Cada um no seu celular, com chat e votação</small></span></button>
+  </div>
+</section>
+
+<!-- ONLINE: ENTRAR -->
+<section class="scr" id="s-on">
+  <div class="hero"><svg><use href="#mask"/></svg><div><h1>Jogar <b>online</b></h1><p class="sub">Crie uma sala ou entre com o código</p></div></div>
+  <p class="banner" id="on-off" hidden>Não deu pra ligar o modo online aqui. Se você abriu numa pré-visualização, baixe o arquivo e abra no Chrome ou Edge.</p>
   <div class="box">
+    <label class="lbl" for="on-name">Seu nome</label>
+    <input class="inp" id="on-name" maxlength="16" placeholder="Como te chamam?" autocomplete="off" enterkeyhint="done">
+  </div>
+  <div class="box">
+    <label class="lbl" for="on-code">Entrar numa sala</label>
+    <form class="jrow" id="on-joinf"><input class="inp code" id="on-code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" enterkeyhint="go"><button id="on-join">Entrar</button></form>
+  </div>
+  <button class="link" id="on-last" hidden></button>
+  <p class="warn" id="on-err"></p>
+</section>
+
+<!-- ONLINE: SALA -->
+<section class="scr" id="s-lobby">
+  <div class="box roomc"><small>Código da sala</small><div class="cd" id="lb-code"></div><button id="lb-share"><svg><use href="#i-share"/></svg><span>Convidar amigos</span></button></div>
+  <div class="box">
+    <h2><svg><use href="#i-usr"/></svg>Na sala <span id="lb-n" style="color:var(--mut);font-size:18px"></span></h2>
+    <div class="chips" id="lb-pls" style="margin-top:0"></div>
+  </div>
+  <div class="box">
+    <h2><svg><use href="#i-gear"/></svg>Regras<button class="edit" id="lb-edit">Editar</button></h2>
+    <div id="lb-rules"></div>
+  </div>
+</section>
+
+<!-- ONLINE: CHAT -->
+<section class="scr" id="s-chat">
+  <div class="chead"><div class="tpill" id="c-t">—</div><div class="ph" id="c-ph"></div><button class="peekb" id="c-peek"><svg><use href="#i-eye"/></svg>Minha carta</button></div>
+  <div class="agree" id="c-ag"><button id="c-av"></button><button class="r" id="c-ar"></button></div>
+  <div class="ordr" id="c-ord"></div>
+  <p class="banner" id="c-ban" hidden></p>
+  <div class="msgs" id="msgs"></div>
+</section>
+
+<!-- ONLINE: VOTO -->
+<section class="scr" id="s-ovote">
+  <div class="vtop"><div class="vh"><small id="v-h" class="vrd"></small><h1 style="font-size:32px;margin-top:8px">Quem é o <b>impostor?</b></h1></div><div class="tpill" id="v-t"></div></div>
+  <p class="sub" id="v-sub" style="margin:0"></p>
+  <div class="vg" id="v-g"></div>
+  <button class="vskip" id="v-skip">Pular, não sei</button>
+  <p class="vsum" id="v-st"></p>
+</section>
+
+<!-- ONLINE: RESULTADO DA VOTACAO -->
+<section class="scr ores" id="s-ores">
+  <div class="out" id="r-out"></div>
+  <div class="tl" id="r-tl"></div>
+  <p class="rt" id="r-t"></p>
+</section>
+
+<!-- CONFIG -->
+<section class="scr" id="s-setup">
+  <div class="hero"><svg><use href="#mask"/></svg><div><h1>Quem é o <b>impostor?</b></h1><p class="sub" id="setsub">Configure e passe o celular</p></div></div>
+  <div class="box" id="pbox">
     <h2><svg><use href="#i-usr"/></svg>Jogadores <span id="pc" style="color:var(--mut);font-size:18px"></span></h2>
     <form class="add" id="addf"><input id="nm" maxlength="16" placeholder="Nome do jogador" autocomplete="off" enterkeyhint="done"><button class="ib" aria-label="Adicionar"><svg><use href="#i-plus"/></svg></button></form>
     <div class="chips" id="pls"></div>
@@ -226,13 +358,15 @@ h2 svg{width:22px;height:22px;color:var(--yel)}
     <div class="row"><div class="ic" style="color:var(--grn)"><svg><use href="#i-shuf"/></svg></div><div class="tx"><b>Mostrar categoria</b><small>Todos veem o tipo da palavra</small></div><button class="tg" id="tg-cat" aria-label="Mostrar categoria"></button></div>
     <div class="row"><div class="ic" style="color:#c79bff"><svg><use href="#i-clk"/></svg></div><div class="tx"><b>Tempo de discussão</b></div>
       <div class="seg" id="tm"></div></div>
+    <div class="row" id="xrow"><div class="ic" style="color:var(--red)"><svg><use href="#i-redo"/></svg></div><div class="tx"><b>Tempo extra</b><small>Se o impostor não for pego</small></div>
+      <div class="seg" id="tm2"></div></div>
   </div>
 </section>
 
 <!-- PASSAR -->
 <section class="scr" id="s-pass">
   <div class="top"><span id="pn"></span><div class="dots" id="dots"></div></div>
-  <div class="who"><small>Passe o celular para</small><div id="pname"></div></div>
+  <div class="who"><small id="pwho">Passe o celular para</small><div id="pname"></div></div>
   <div class="card" id="card">
     <div class="sec" id="sec"></div>
     <div class="cov" id="cov">
@@ -291,7 +425,11 @@ h2 svg{width:22px;height:22px;color:var(--yel)}
 
 <div class="bar"><div id="bar"></div></div>
 <div class="pop" id="pop"><div><p id="popt"></p><div class="bx"><button id="pno">Cancelar</button><button class="y" id="pyes">Sim</button></div></div></div>
+<div class="comp" id="comp"><form id="compf"><input class="inp" id="cin" maxlength="200" placeholder="Fala aí..." autocomplete="off" enterkeyhint="send"><button id="csend" aria-label="Enviar"><svg><use href="#i-send"/></svg></button></form></div>
+<div class="pk" id="pk"><div class="sec" id="pksec"></div></div>
 
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-database-compat.js"></script>
 <script>
 {
 const W={
@@ -317,30 +455,49 @@ const COL=['#ffd23f','#ff6b81','#7bd3ff','#2ed573','#c79bff','#ffa94d','#70e1c8'
 const $=s=>document.getElementById(s);
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ico=(id,st='')=>`<svg style="${st}"><use href="#${id}"/></svg>`;
-let S={players:[],imp:1,cats:['obj','ani','com'],hint:true,know:false,showCat:false,time:180};
+let S={players:[],imp:1,cats:['obj','ani','com'],hint:true,know:false,showCat:false,time:180,extra:60,myName:''};
+// armazenamento que nunca quebra (alguns visualizadores bloqueiam o localStorage)
+const safeStore=get=>{const mem={};return{
+  getItem:k=>{try{return get().getItem(k)}catch(e){return k in mem?mem[k]:null}},
+  setItem:(k,v)=>{try{get().setItem(k,v)}catch(e){mem[k]=String(v)}},
+  removeItem:k=>{try{get().removeItem(k)}catch(e){delete mem[k]}}}};
+const LS=safeStore(()=>localStorage),SS=safeStore(()=>sessionStorage);
 try{Object.assign(S,JSON.parse(localStorage.getItem('impostor-cfg')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('impostor-cfg',JSON.stringify(S))}catch(e){}};
 let G=null,used={},lastHint={};
+const OM={code:null,pid:null,R:null,chat:[],unsub:[],tick:null,lastAct:'',scrKey:'',editing:false,pend:false,forceScroll:false};
+let peeked=false,onPeek=()=>passBar();
 try{used=JSON.parse(localStorage.getItem('impostor-used')||'{}');lastHint=JSON.parse(localStorage.getItem('impostor-hints')||'{}')}catch(e){}
 
-const maxImp=()=>Math.max(1,Math.floor((S.players.length-1)/2));
+const nSetup=()=>OM.editing?Math.max(onl().length,3):S.players.length;
+const maxImp=()=>Math.max(1,Math.floor((nSetup()-1)/2));
 function renderSetup(){
+  const ed=OM.editing;
+  $('pbox').hidden=ed;$('xrow').hidden=!ed;
+  $('setsub').textContent=ed?`Regras da sala ${OM.code}`:'Configure e passe o celular';
+  $('tm2').innerHTML=[[60,'1m'],[120,'2m'],[180,'3m']].map(([v,t])=>`<button data-x="${v}" class="${S.extra==v?'on':''}">${t}</button>`).join('');
   $('pc').textContent=S.players.length?`(${S.players.length})`:'';
   $('pls').innerHTML=S.players.length?S.players.map((p,i)=>`<span class="pl"><span class="av" style="background:${COL[i%COL.length]}">${esc(p[0].toUpperCase())}</span>${esc(p)}<button data-rm="${i}" aria-label="Remover ${esc(p)}">${ico('i-x')}</button></span>`).join(''):'<p class="empty">Adicione pelo menos 3 jogadores</p>';
   $('cats').innerHTML=Object.keys(W).map(k=>`<button class="cat${S.cats.includes(k)?' on':''}" data-c="${k}">${ico(IC[k])}${W[k].n}</button>`).join('');
   $('allc').textContent=S.cats.length===Object.keys(W).length?'Limpar':'Marcar todas';
   if(S.imp>maxImp())S.imp=maxImp();
-  $('imv').textContent=S.imp;$('impm').textContent=`máx. ${maxImp()} com ${S.players.length||0} jogadores`;
+  $('imv').textContent=S.imp;$('impm').textContent=ed?`máx. ${maxImp()} com ${onl().length} na sala`:`máx. ${maxImp()} com ${S.players.length||0} jogadores`;
   $('im-').disabled=S.imp<=1;$('im+').disabled=S.imp>=maxImp();
   $('tg-hint').classList.toggle('on',S.hint);$('tg-know').classList.toggle('on',S.know);$('tg-cat').classList.toggle('on',S.showCat);
   $('tm').innerHTML=[[0,'Off'],[120,'2m'],[180,'3m'],[300,'5m']].map(([v,t])=>`<button data-t="${v}" class="${S.time==v?'on':''}">${t}</button>`).join('');
-  const err=S.players.length<3?'Precisa de pelo menos 3 jogadores':!S.cats.length?'Escolha pelo menos um tipo de palavra':'';
-  bar(`<button class="big" id="go" ${err?'disabled':''}>${ico('i-play')}Começar</button>`);
-  if(err&&S.players.length)bar(`<div style="flex:1;display:flex;flex-direction:column;gap:12px"><p class="warn">${err}</p><button class="big" disabled>${ico('i-play')}Começar</button></div>`);
   save();
+  if(ed){bar(`<button class="big" id="osave" ${S.cats.length?'':'disabled'}>${S.cats.length?'Salvar regras':'Escolha um tipo de palavra'}</button>`);return}
+  const err=S.players.length<3?'Precisa de pelo menos 3 jogadores':!S.cats.length?'Escolha pelo menos um tipo de palavra':'';
+  const back=`<button class="big ghost" id="home" aria-label="Voltar">${ico('i-back')}</button>`;
+  bar(`${back}<button class="big" id="go" ${err?'disabled':''}>${ico('i-play')}Começar</button>`);
+  if(err&&S.players.length)bar(`<div style="flex:1;display:flex;flex-direction:column;gap:12px"><p class="warn">${err}</p><div style="display:flex;gap:10px">${back}<button class="big" disabled>${ico('i-play')}Começar</button></div></div>`);
 }
-function bar(h){$('bar').innerHTML=h}
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+let lastBar=null;
+function bar(h){if(h===lastBar)return;lastBar=h;$('bar').innerHTML=h}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('comp').classList.toggle('on',id==='s-chat');scrollTo(0,0)}
+function showHome(){OM.editing=false;bar('');show('s-home')}
+$('h-local').onclick=()=>{show('s-setup');renderSetup()};
+$('h-online').onclick=()=>showOnline();
 
 $('addf').onsubmit=e=>{e.preventDefault();const v=$('nm').value.trim();if(!v)return;
   if(S.players.some(p=>p.toLowerCase()===v.toLowerCase())){$('nm').select();return}
@@ -351,6 +508,7 @@ $('allc').onclick=()=>{S.cats=S.cats.length===Object.keys(W).length?[]:Object.ke
 $('im-').onclick=()=>{S.imp--;renderSetup()};$('im+').onclick=()=>{S.imp++;renderSetup()};
 $('tg-hint').onclick=()=>{S.hint=!S.hint;renderSetup()};$('tg-know').onclick=()=>{S.know=!S.know;renderSetup()};$('tg-cat').onclick=()=>{S.showCat=!S.showCat;renderSetup()};
 $('tm').onclick=e=>{const b=e.target.closest('[data-t]');if(b){S.time=+b.dataset.t;renderSetup()}};
+$('tm2').onclick=e=>{const b=e.target.closest('[data-x]');if(b){S.extra=+b.dataset.x;renderSetup()}};
 
 const rand=()=>{try{return crypto.getRandomValues(new Uint32Array(1))[0]/4294967296}catch(e){return Math.random()}};
 const rnd=n=>Math.floor(rand()*n);
@@ -392,19 +550,19 @@ function showPass(){
     $('sec').className='sec';
     $('sec').innerHTML=`<div class="lb">A palavra é</div><div class="wd">${esc(G.word.w)}</div>${S.showCat?cat:''}<p class="tip" style="margin-top:10px">Não deixe o impostor descobrir!</p>`;
   }
-  G.peeked=false;$('cov').style.transform='';
+  peeked=false;onPeek=()=>passBar();$('cov').style.transform='';$('pwho').textContent='Passe o celular para';
   passBar();show('s-pass');
 }
 function passBar(){
   const last=G.i===S.players.length-1;
-  bar(`<button class="big ghost" id="quit" aria-label="Sair">${ico('i-x')}</button><button class="big" id="next" ${G.peeked?'':'disabled'}>${last?'Começar partida':'Pronto, próximo'}</button>`);
+  bar(`<button class="big ghost" id="quit" aria-label="Sair">${ico('i-x')}</button><button class="big" id="next" ${peeked?'':'disabled'}>${last?'Começar partida':'Pronto, próximo'}</button>`);
 }
 // arrastar a carta
 {
   const cov=$('cov');let y0=null,h=0;
   cov.addEventListener('pointerdown',e=>{y0=e.clientY;h=$('card').clientHeight;cov.style.transition='none';cov.setPointerCapture(e.pointerId)});
   cov.addEventListener('pointermove',e=>{if(y0===null)return;let d=Math.min(0,e.clientY-y0);d=Math.max(d,-h*.82);cov.style.transform=`translateY(${d}px)`;
-    if(d<-h*.4&&!G.peeked){G.peeked=true;passBar();try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}}});
+    if(d<-h*.4&&!peeked){peeked=true;onPeek();try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}}});
   const up=()=>{if(y0===null)return;y0=null;cov.style.transition='transform .35s cubic-bezier(.3,1.4,.5,1)';cov.style.transform=''};
   cov.addEventListener('pointerup',up);cov.addEventListener('pointercancel',up);
 }
@@ -518,16 +676,413 @@ $('bar').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return
   else if(b.id==='quit')ask('Sair da partida e voltar pra configuração?',()=>{clearInterval(tInt);show('s-setup');renderSetup()});
   else if(b.id==='again')newGame();
   else if(b.id==='cfg'){show('s-setup');renderSetup()}
+  else if(b.id==='home')showHome();
+  // online
+  else if(b.id==='mk')createRoom();
+  else if(b.id==='oleave')ask('Sair da sala?',leaveRoom);
+  else if(b.id==='oquit')ask('Sair da partida? Você sai da sala.',leaveRoom);
+  else if(b.id==='ostart'||b.id==='onew')newOnlineGame();
+  else if(b.id==='oready'&&OM.code)NET.set(RP()+'/g/ready/'+OM.pid,true);
+  else if(b.id==='oback'&&OM.code)NET.update(RP(),{g:null});
+  else if(b.id==='osave'&&OM.code){NET.update(RP(),{cfg:cfgFromS()});OM.editing=false;OM.scrKey='';route()}
 };
+
+/* ================= ONLINE ================= */
+// Cole aqui a configuração do Firebase (Console > Configurações do projeto > Seus apps > Web)
+const FB_CONFIG={
+  apiKey:"AIzaSyA6JHQ16sIwM_WjEI1ZlqIfRInnBX-Rz-o",
+  authDomain:"impostor-598b7.firebaseapp.com",
+  databaseURL:"https://impostor-598b7-default-rtdb.firebaseio.com",
+  projectId:"impostor-598b7",
+  storageBucket:"impostor-598b7.firebasestorage.app",
+  messagingSenderId:"474730349770",
+  appId:"1:474730349770:web:6f12ccec9cf745ceb86033"
+};
+const VOTE_SEC=60,TIE_SEC=45,RES_SEC=7;
+const MOCK=/[?&]mock/.test(location.search);
+function fbNet(){
+  const db=firebase.database();let off=0;
+  db.ref('.info/serverTimeOffset').on('value',s=>{off=s.val()||0});
+  return{
+    get:p=>db.ref(p).get().then(s=>s.val()),
+    set:(p,v)=>db.ref(p).set(v),
+    update:(p,v)=>db.ref(p).update(v),
+    remove:p=>db.ref(p).remove(),
+    push:(p,v)=>db.ref(p).push(v),
+    on(p,cb){const r=db.ref(p),h=s=>cb(s.val());r.on('value',h);return()=>r.off('value',h)},
+    onList(p,n,cb){const r=db.ref(p).limitToLast(n),h=s=>{const a=[];s.forEach(c=>{a.push([c.key,c.val()])});cb(a)};r.on('value',h);return()=>r.off('value',h)},
+    onDisc:(p,v)=>db.ref(p).onDisconnect().update(v),
+    cancelDisc:p=>db.ref(p).onDisconnect().cancel(),
+    connected(cb){const r=db.ref('.info/connected'),h=s=>cb(!!s.val());r.on('value',h);return()=>r.off('value',h)},
+    now:()=>Date.now()+off
+  };
+}
+// servidor de mentira (abas do mesmo navegador), só pra testar com ?mock
+function mockNet(){
+  const K='impostor-mockdb',ls=[],disc=[];let seq=0;
+  const rd=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch(e){return{}}};
+  const parts=p=>p.split('/').filter(Boolean);
+  const getIn=(t,p)=>parts(p).reduce((o,k)=>o==null?undefined:o[k],t);
+  const setIn=(t,p,v)=>{const a=parts(p);let o=t;for(let i=0;i<a.length-1;i++){if(typeof o[a[i]]!=='object'||o[a[i]]===null)o[a[i]]={};o=o[a[i]]}
+    if(v===null||v===undefined)delete o[a[a.length-1]];else o[a[a.length-1]]=JSON.parse(JSON.stringify(v))};
+  const fire=()=>{const t=rd();ls.slice().forEach(l=>{let v=getIn(t,l.p);if(l.n)v=Object.entries(v||{}).sort((a,b)=>a[0]<b[0]?-1:1).slice(-l.n);
+    const j=JSON.stringify(v===undefined?null:v);if(j!==l.j){l.j=j;l.cb(v===undefined?null:JSON.parse(j))}})};
+  const mut=f=>{const t=rd();f(t);localStorage.setItem(K,JSON.stringify(t));setTimeout(fire)};
+  addEventListener('storage',e=>{if(e.key===K)fire()});
+  addEventListener('pagehide',()=>disc.forEach(([p,v])=>mut(t=>Object.entries(v).forEach(([k,x])=>setIn(t,p+'/'+k,x)))));
+  const sub=l=>{ls.push(l);setTimeout(fire);return()=>{const i=ls.indexOf(l);if(i>=0)ls.splice(i,1)}};
+  return{
+    get:p=>Promise.resolve(getIn(rd(),p)??null),
+    set:(p,v)=>{mut(t=>setIn(t,p,v));return Promise.resolve()},
+    update:(p,v)=>{mut(t=>Object.entries(v).forEach(([k,x])=>setIn(t,p+'/'+k,x)));return Promise.resolve()},
+    remove:p=>{mut(t=>setIn(t,p,null));return Promise.resolve()},
+    push:(p,v)=>{const k=Date.now().toString(36)+(seq++).toString(36).padStart(3,'0')+Math.random().toString(36).slice(2,6);mut(t=>setIn(t,p+'/'+k,v));return Promise.resolve()},
+    on:(p,cb)=>sub({p,cb}),
+    onList:(p,n,cb)=>sub({p,n,cb}),
+    onDisc:(p,v)=>{disc.push([p,v]);return Promise.resolve()},
+    cancelDisc:p=>{for(let i=disc.length-1;i>=0;i--)if(disc[i][0]===p)disc.splice(i,1);return Promise.resolve()},
+    connected(cb){setTimeout(()=>cb(true));return()=>{}},
+    now:()=>Date.now()
+  };
+}
+let NET=null;
+try{if(MOCK)NET=mockNet();else if(FB_CONFIG&&window.firebase){firebase.initializeApp(FB_CONFIG);NET=fbNet()}}catch(e){console.error(e);NET=null}
+const idStore=(MOCK||/[?&]multi/.test(location.search))?SS:LS; // ?multi: várias abas = vários jogadores (teste)
+OM.pid=idStore.getItem('impostor-pid');
+if(!OM.pid){OM.pid='p'+Math.random().toString(36).slice(2,10);try{idStore.setItem('impostor-pid',OM.pid)}catch(e){}}
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(_){}};
+const withTimeout=(pr,ms=10000)=>Promise.race([pr,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+const RP=()=>'rooms/'+OM.code;
+const P=()=>(OM.R&&OM.R.players)||{};
+const pl=id=>P()[id]||{n:'?',c:0};
+const pname=id=>pl(id).n;
+const pcol=id=>COL[(pl(id).c||0)%COL.length];
+const onl=()=>Object.keys(P()).filter(id=>P()[id].on).sort((a,b)=>P()[a].j-P()[b].j);
+const Gm=()=>OM.R&&OM.R.g;
+const inGame=id=>{const g=Gm();return !!g&&(g.ps||[]).includes(id)};
+const isOut=id=>!!((Gm()||{}).out||{})[id];
+const canPlay=()=>inGame(OM.pid)&&!isOut(OM.pid);
+const aliveG=()=>{const g=Gm();return g?(g.ps||[]).filter(id=>!(g.out||{})[id]):[]};
+const aliveOn=()=>aliveG().filter(id=>P()[id]&&P()[id].on);
+const amHost=()=>!!OM.R&&OM.R.host===OM.pid;
+const avt=(id,st='')=>`<span class="av" style="background:${pcol(id)};${st}">${esc((pname(id)[0]||'?').toUpperCase())}</span>`;
+const needV=n=>Math.max(1,Math.ceil(n/2)); // "Votar agora": basta metade dos jogadores vivos
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const fmtMin=s=>s%60?`${s/60} min`:`${s/60} minuto${s>60?'s':''}`;
+const cfgFromS=()=>({imp:S.imp,cats:S.cats,hint:S.hint,know:S.know,showCat:S.showCat,time:S.time,extra:S.extra||60});
+const sys=t=>NET.push('chats/'+OM.code,{y:1,t,s:NET.now()});
+
+// ---- entrar / criar / sair
+function showOnline(msg=''){
+  $('on-name').value=S.myName||'';
+  $('on-err').textContent=msg;
+  $('on-off').hidden=!!NET;
+  const last=LS.getItem('impostor-room');
+  $('on-last').hidden=!(last&&NET);$('on-last').textContent=`Voltar pra sala ${last}`;
+  bar(`<button class="big ghost" id="home" aria-label="Voltar">${ico('i-back')}</button><button class="big" id="mk" ${NET?'':'disabled'}>${ico('i-plus')}Criar sala</button>`);
+  show('s-on');
+}
+const onErr=t=>{$('on-err').textContent=t};
+function getName(){const n=$('on-name').value.trim().slice(0,16);if(!n){onErr('Digite seu nome primeiro');$('on-name').focus();return ''}S.myName=n;save();return n}
+async function createRoom(){
+  if(!NET||OM.pend)return;const n=getName();if(!n)return;OM.pend=true;onErr('');
+  try{
+    let code='';for(let t=0;t<8;t++){code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[rnd(24)]).join('');if(!(await withTimeout(NET.get('rooms/'+code+'/host'))))break}
+    await withTimeout(NET.set('rooms/'+code,{host:OM.pid,t:NET.now(),cfg:cfgFromS()}));
+    await enterRoom(code,n,null);
+  }catch(e){console.error(e);onErr('Sem conexão com o servidor. Confere a internet.')}
+  OM.pend=false;
+}
+async function joinRoom(code){
+  if(!NET||OM.pend)return;
+  code=(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){onErr('O código tem 4 letras');return}
+  const n=getName();if(!n)return;OM.pend=true;onErr('');
+  try{
+    const r=await withTimeout(NET.get('rooms/'+code));
+    if(!r||!r.host){onErr(`Sala ${code} não encontrada`);if(LS.getItem('impostor-room')===code){LS.removeItem('impostor-room');$('on-last').hidden=true}}
+    else if(Object.entries(r.players||{}).some(([id,p])=>id!==OM.pid&&p.on&&p.n.toLowerCase()===n.toLowerCase()))onErr('Já tem alguém com esse nome na sala');
+    else await enterRoom(code,n,r);
+  }catch(e){console.error(e);onErr('Sem conexão com o servidor. Confere a internet.')}
+  OM.pend=false;
+}
+async function enterRoom(code,n,r){
+  leaveSubs();
+  OM.code=code;OM.R=null;OM.chat=[];OM.scrKey='';OM.lastAct='';LS.setItem('impostor-room',code);
+  const ps=(r&&r.players)||{},me=ps[OM.pid];
+  let c=me?me.c:0;if(!me){const u=new Set(Object.values(ps).map(p=>p.c));while(u.has(c))c++}
+  const mp=RP()+'/players/'+OM.pid;
+  await NET.set(mp,{n,c,j:me?me.j:NET.now(),on:true});
+  NET.onDisc(mp,{on:false});
+  OM.unsub.push(NET.connected(ok=>{if(ok&&OM.code===code){NET.update(mp,{on:true});NET.onDisc(mp,{on:false})}}));
+  OM.unsub.push(NET.on(RP(),v=>{OM.R=v;onRoom()}));
+  OM.unsub.push(NET.onList('chats/'+code,100,a=>{OM.chat=a||[];renderChat()}));
+  OM.tick=setInterval(()=>{hostTick();drawClock()},400);
+}
+function leaveSubs(){OM.unsub.forEach(f=>f());OM.unsub=[];clearInterval(OM.tick)}
+async function leaveRoom(){
+  const code=OM.code,R=OM.R;leaveSubs();
+  if(code){
+    const mp=RP()+'/players/'+OM.pid;NET.cancelDisc(mp);
+    try{
+      if(Gm()&&inGame(OM.pid))await NET.update(mp,{on:false});else await NET.remove(mp);
+      if(R&&R.host===OM.pid){const nx=onl().filter(i=>i!==OM.pid)[0];
+        if(nx)await NET.update('rooms/'+code,{host:nx});else{await NET.remove('rooms/'+code);await NET.remove('chats/'+code)}}
+    }catch(e){console.error(e)}
+  }
+  OM.code=null;OM.R=null;OM.chat=[];OM.editing=false;LS.removeItem('impostor-room');
+  showOnline();
+}
+$('on-joinf').onsubmit=e=>{e.preventDefault();joinRoom($('on-code').value)};
+$('on-code').oninput=()=>{const v=$('on-code').value.toUpperCase().replace(/[^A-Z]/g,'');if(v!==$('on-code').value)$('on-code').value=v};
+$('on-last').onclick=()=>joinRoom(LS.getItem('impostor-room'));
+$('lb-edit').onclick=()=>{if(!amHost())return;const c=OM.R.cfg||{};Object.assign(S,{imp:c.imp||1,cats:c.cats||S.cats,hint:!!c.hint,know:!!c.know,showCat:!!c.showCat,time:c.time||0,extra:c.extra||60});
+  OM.editing=true;show('s-setup');renderSetup()};
+$('lb-share').onclick=async()=>{
+  const t=`Bora jogar Impostor! Abre o app, toca em Online e entra na sala ${OM.code}`;
+  try{if(window.AndroidApp&&AndroidApp.share){AndroidApp.share(t);return}if(navigator.share){await navigator.share({text:t});return}}catch(e){}
+  try{await navigator.clipboard.writeText(t);const s=$('lb-share').querySelector('span');s.textContent='Copiado!';setTimeout(()=>s.textContent='Convidar amigos',1600)}catch(e){}
+};
+
+// ---- estado da sala -> tela
+function onRoom(){
+  const R=OM.R;
+  if(!R||!R.host){if(OM.code){const c=OM.code;leaveSubs();OM.code=null;OM.editing=false;LS.removeItem('impostor-room');showOnline(`A sala ${c} foi fechada`)}return}
+  if(!P()[OM.pid]){NET.set(RP()+'/players/'+OM.pid,{n:S.myName||'Jogador',c:Object.keys(P()).length,j:NET.now(),on:true});return}
+  const H=P()[R.host];
+  if((!H||!H.on)&&onl()[0]===OM.pid)NET.update(RP(),{host:OM.pid});
+  route();
+  hostTick();
+}
+function route(){
+  if(OM.editing){if(!amHost()||Gm()){OM.editing=false}else{renderSetup();return}}
+  const g=Gm();let scr;
+  if(!g)scr='lobby';
+  else if(g.ph==='reveal')scr=inGame(OM.pid)?'reveal':'chat';
+  else if(g.ph==='talk')scr='chat';
+  else if(g.ph==='vote')scr='vote';
+  else if(g.ph==='res')scr='ores';
+  else scr='end';
+  const key=scr+'|'+(g?`${g.id}|${g.ph}|${g.rd||0}|${g.tie?g.tie.join(','):''}`:'');
+  const ch=key!==OM.scrKey;OM.scrKey=key;
+  ({lobby:renderLobby,reveal:renderReveal,chat:renderTalk,vote:renderVote,ores:renderORes,end:renderEnd})[scr](ch);
+}
+function rulesSummary(c){
+  const cats=(c.cats||[]).filter(k=>W[k]),imp=c.imp||1;
+  return `<div class="sum"><b>${imp}</b> impostor${imp>1?'es':''} · ${c.time?`<b>${fmtMin(c.time)}</b> de discussão · +${fmtMin(c.extra||60)} se errarem`:'sem tempo (vota quando todos concordarem)'}<br>${c.hint?'Impostor recebe dica':'Sem dica pro impostor'}${c.know&&imp>1?' · impostores se conhecem':''}${c.showCat?' · categoria visível':''}<br>${esc(cats.length===Object.keys(W).length?'Todas as categorias':cats.map(k=>W[k].n).join(', '))}</div>`;
+}
+function renderLobby(ch){
+  const R=OM.R,ids=Object.keys(P()).filter(i=>P()[i].on).sort((a,b)=>P()[a].j-P()[b].j);
+  $('lb-code').textContent=OM.code;$('lb-n').textContent=`(${ids.length})`;
+  $('lb-pls').innerHTML=ids.map(id=>`<span class="pl" style="padding-right:12px">${avt(id)}${esc(pname(id))}${id===R.host?' <small class="tag">anfitrião</small>':''}${id===OM.pid?' <small class="tag">você</small>':''}</span>`).join('');
+  $('lb-rules').innerHTML=rulesSummary(R.cfg||{});
+  $('lb-edit').hidden=!amHost();
+  const n=ids.length,x=`<button class="big ghost" id="oleave" aria-label="Sair da sala">${ico('i-x')}</button>`;
+  bar(amHost()?`${x}<button class="big" id="ostart" ${n<3?'disabled':''}>${n<3?`Falta${3-n>1?'m':''} ${3-n} pra começar`:`${ico('i-play')}Começar`}</button>`:`${x}<button class="big" disabled>Esperando o anfitrião...</button>`);
+  if(ch)show('s-lobby');
+}
+function cardFor(id){
+  const g=Gm(),c=g.c||{},imp=!!(g.imps||{})[id];
+  const cat=W[g.k]?`<span class="cp">${ico(IC[g.k])}${W[g.k].n}</span>`:'';
+  if(imp){const others=Object.keys(g.imps||{}).filter(j=>j!==id).map(pname);
+    return['sec imp',`<svg style="width:72px;height:72px"><use href="#mask"/></svg><div class="lb">Você é o</div><div class="wd">IMPOSTOR</div>`+(c.showCat?cat:'')+
+      (c.hint?`<div class="hn">${ico('i-hint')}Dica: ${esc(g.h)}</div>`:`<div class="hn" style="color:var(--mut)">Sem dica. Se vira!</div>`)+
+      (c.know&&others.length?`<div class="hn">${ico('i-eye','color:#7bd3ff')}Parceiro: ${others.map(esc).join(', ')}</div>`:'')]}
+  return['sec',`<div class="lb">A palavra é</div><div class="wd">${esc(g.w)}</div>${c.showCat?cat:''}<p class="tip" style="margin-top:10px">Não deixe o impostor descobrir!</p>`];
+}
+function renderReveal(ch){
+  const g=Gm(),ready=g.ready||{},ps=g.ps||[];
+  if(ch){
+    const[cls,h]=cardFor(OM.pid);$('sec').className=cls;$('sec').innerHTML=h;
+    $('pn').textContent=`Sala ${OM.code}`;$('pwho').textContent='Sua carta secreta';
+    $('pname').textContent=pname(OM.pid);$('pname').style.color=pcol(OM.pid);
+    peeked=false;onPeek=()=>renderReveal(false);$('cov').style.transform='';
+    show('s-pass');
+  }
+  $('dots').innerHTML=ps.map(id=>`<i class="${ready[id]?'d':''}"></i>`).join('');
+  const on=ps.filter(id=>P()[id]&&P()[id].on),n=on.filter(id=>ready[id]).length;
+  const x=`<button class="big ghost" id="oquit" aria-label="Sair da sala">${ico('i-x')}</button>`;
+  bar(ready[OM.pid]?`${x}<button class="big" disabled>Esperando (${n}/${on.length})</button>`:`${x}<button class="big" id="oready" ${peeked?'':'disabled'}>Pronto, já vi</button>`);
+}
+function renderTalk(ch){
+  const g=Gm(),play=canPlay(),talk=g.ph==='talk';
+  if(ch){bar('');show('s-chat');OM.forceScroll=true;renderChat();if(talk&&g.rd===1)vib(40)}
+  const al=aliveOn(),nv=al.filter(id=>(g.agV||{})[id]).length,nr=al.filter(id=>(g.agR||{})[id]).length;
+  $('c-ph').innerHTML=talk?`Discussão${g.rd>1?` · rodada ${g.rd}`:''}<small>Cada um fala uma palavra sobre a palavra secreta</small>`:`Vendo as cartas<small>Esperando todo mundo ficar pronto</small>`;
+  $('c-ag').hidden=!(talk&&play);
+  $('c-av').className=(g.agV||{})[OM.pid]?'on':'';$('c-av').innerHTML=`${ico('i-vote')}Votar agora ${nv}/${needV(al.length)}`;
+  $('c-ar').className='r'+((g.agR||{})[OM.pid]?' on':'');$('c-ar').innerHTML=`${ico('i-imp')}Revelar e encerrar ${nr}/${al.length}`;
+  $('c-ord').innerHTML=talk?(g.order||[]).map((id,j)=>`<span class="pl${(g.out||{})[id]?' x':''}">${avt(id)}${j+1}. ${esc(pname(id))}</span>`).join(''):'';
+  const ban=!inGame(OM.pid)?'Partida em andamento. Você entra na próxima rodada.':isOut(OM.pid)?'Você foi expulso. Agora só assiste.':'';
+  $('c-ban').hidden=!ban;$('c-ban').textContent=ban;
+  $('c-peek').hidden=!inGame(OM.pid);
+  $('cin').disabled=$('csend').disabled=!play;$('cin').placeholder=play?'Fala aí...':'Só quem está jogando fala';
+  drawClock();
+}
+function renderChat(){
+  const box=$('msgs');
+  const near=box.scrollHeight-box.scrollTop-box.clientHeight<90;
+  box.innerHTML=OM.chat.map(([,m])=>m.y?`<div class="m sys">${esc(m.t||'')}</div>`:
+    `<div class="m${m.p===OM.pid?' me':''}"><b style="color:${pcol(m.p)}">${esc(m.p===OM.pid?'Você':(P()[m.p]?pname(m.p):m.n||'?'))}</b><span>${esc(m.t||'')}</span></div>`).join('')||'<div class="m sys">Ninguém falou nada ainda</div>';
+  if(near||OM.forceScroll){box.scrollTop=box.scrollHeight;OM.forceScroll=false}
+}
+$('compf').onsubmit=e=>{e.preventDefault();const v=$('cin').value.trim().slice(0,200);if(!v||!OM.code||!canPlay())return;
+  NET.push('chats/'+OM.code,{p:OM.pid,n:S.myName,t:v,s:NET.now()});$('cin').value='';OM.forceScroll=true};
+function toggleAg(k){const g=Gm();if(!g||g.ph!=='talk'||!canPlay())return;NET.set(RP()+'/g/'+k+'/'+OM.pid,(g[k]||{})[OM.pid]?null:true);vib(15)}
+$('c-av').onclick=()=>toggleAg('agV');$('c-ar').onclick=()=>toggleAg('agR');
+{const pb=$('c-peek'),hide=()=>$('pk').classList.remove('on');
+  pb.addEventListener('pointerdown',e=>{if(!Gm()||!inGame(OM.pid))return;e.preventDefault();const[cls,h]=cardFor(OM.pid);$('pksec').className=cls;$('pksec').innerHTML=h+'<p class="tip">Solte pra esconder</p>';$('pk').classList.add('on')});
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>pb.addEventListener(t,hide));$('pk').addEventListener('pointerup',hide)}
+function renderVote(ch){
+  const g=Gm(),play=canPlay(),vt=g.vt||{},mine=vt[OM.pid];
+  if(ch){bar('');show('s-ovote');vib([60,40,60])}
+  const cands=(g.tie||aliveG()).filter(id=>id!==OM.pid);
+  $('v-h').className='vrd'+(g.tie?' tie':'');$('v-h').textContent=g.tie?'Desempate':'Votação';
+  $('v-sub').textContent=!play?'Você está só assistindo a votação.':g.tie?`Empate! Só vale voto em ${g.tie.map(pname).join(' ou ')}.`:'Toque em quem você acha que é o impostor. Dá pra trocar até acabar.';
+  $('v-g').innerHTML=cands.map(id=>`<button class="vp${mine===id?' sel':''}" data-v="${id}" ${play?'':'aria-disabled="true"'}>${avt(id,'width:48px;height:48px;font-size:24px')}${esc(pname(id))}</button>`).join('');
+  $('v-skip').hidden=!play;$('v-skip').className='vskip'+(mine==='_'?' sel':'');
+  const vs=aliveOn(),n=vs.filter(id=>vt[id]).length;
+  $('v-st').textContent=`${n} de ${vs.length} já votaram`+(mine?` · seu voto: ${mine==='_'?'pulou':pname(mine)}`:'');
+  drawClock();
+}
+function castVote(v){const g=Gm();if(!g||g.ph!=='vote'||!canPlay())return;NET.set(RP()+'/g/vt/'+OM.pid,v);vib(20)}
+$('v-g').onclick=e=>{const b=e.target.closest('[data-v]');if(b&&!b.hasAttribute('aria-disabled'))castVote(b.dataset.v)};
+$('v-skip').onclick=()=>castVote('_');
+function renderORes(ch){
+  if(!ch){drawClock();return}
+  const g=Gm(),r=g.res||{},o=r.o,v=r.v||{};
+  const rows=Object.entries(v).sort((a,b)=>b[1]-a[1]),max=Math.max(1,r.s||0,...rows.map(x=>x[1]));
+  $('r-out').className='out';
+  $('r-out').innerHTML=o?`<div class="nm" style="color:${pcol(o)}">${esc(pname(o))}</div><div class="era">era...</div>
+    <svg class="mk"><use href="${r.imp?'#mask':'#i-usr'}" ${r.imp?'':'style="color:#2ed573"'}/></svg>
+    <div class="vd ${r.imp?'imp':'inn'}">${r.imp?'IMPOSTOR!':'INOCENTE'}</div><div class="st">${esc(r.msg||'')}</div>`
+    :`<div class="nm">Ninguém saiu</div><div class="st">${esc(r.msg||'')}</div><div class="vd imp" style="font-size:30px">O impostor continua...</div>`;
+  $('r-tl').innerHTML=rows.map(([id,n])=>`<div class="tr${id===o?' top':''}">${avt(id)}<div class="tn">${esc(pname(id))}<div class="tb"><i data-w="${n/max*100}"></i></div></div><div class="tc">${n}<small>voto${n===1?'':'s'}</small></div></div>`).join('')+
+    (r.s?`<div class="tr"><span class="av" style="background:var(--line);color:var(--ink)">–</span><div class="tn">Pularam<div class="tb"><i data-w="${r.s/max*100}"></i></div></div><div class="tc">${r.s}</div></div>`:'');
+  bar('');show('s-ores');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#r-tl .tb i').forEach(x=>x.style.width=x.dataset.w+'%')));
+  setTimeout(()=>{$('r-out').classList.add('on');vib(o&&r.imp?[80,60,200]:60)},900);
+  drawClock();
+}
+function renderEnd(ch){
+  const g=Gm(),c=g.c||{},imps=Object.keys(g.imps||{});
+  $('rwin').hidden=false;
+  $('rwin').className='win '+(g.end==='inn'?'g':g.end==='imp'?'r':'n');
+  $('rwin').textContent=g.end==='inn'?'Inocentes venceram!':g.end==='imp'?'Impostores venceram!':'Impostores revelados';
+  $('rlb').textContent=imps.length>1?'Os impostores eram':'O impostor era';
+  $('rnm').textContent=imps.map(pname).join(' e ');
+  $('rwd').textContent=g.w;
+  $('rhn').innerHTML=`${W[g.k]?W[g.k].n:''}${c.hint?' · dica: '+esc(g.h):''}`;
+  const x=`<button class="big ghost" id="oquit" aria-label="Sair da sala">${ico('i-x')}</button>`;
+  bar(amHost()?`<button class="big ghost" id="oback" aria-label="Voltar pra sala">${ico('i-usr')}</button><button class="big" id="onew" ${onl().length<3?'disabled':''}>${ico('i-redo')}Nova rodada</button>`
+    :`${x}<button class="big" disabled>Esperando o anfitrião...</button>`);
+  if(ch){show('s-res');vib(g.end==='rev'?60:[100,60,100,60,200])}
+}
+function drawClock(){
+  const g=Gm();if(!g)return;
+  const left=g.ends?Math.max(0,Math.ceil((g.ends-NET.now())/1000)):null;
+  if($('s-chat').classList.contains('on')){$('c-t').textContent=g.ph==='talk'&&left!==null?fmt(left):'—';$('c-t').classList.toggle('low',g.ph==='talk'&&left!==null&&left<=15)}
+  if(g.ph==='vote')$('v-t').textContent=left===null?'':fmt(left);
+  if(g.ph==='res')$('r-t').textContent=left?`Continuando em ${left}s...`:'';
+}
+
+// ---- anfitrião: sorteia e conduz a partida
+async function newOnlineGame(){
+  if(!amHost()||OM.pend)return;
+  const R=OM.R,c=R.cfg||cfgFromS(),ps=onl();
+  if(ps.length<3)return;
+  const pool=(c.cats||[]).filter(k=>W[k]).flatMap(k=>W[k].l.map(w=>({w:w[0],hs:w[1].split('|'),k})));
+  if(!pool.length)return;
+  OM.pend=true;
+  let fresh=pool.filter(p=>!used[p.w]);if(!fresh.length){used={};fresh=pool}
+  const pick=fresh[rnd(fresh.length)];used[pick.w]=1;
+  let opts=pick.hs.filter(x=>x!==lastHint[pick.w]);if(!opts.length)opts=pick.hs;
+  const h=opts[rnd(opts.length)];lastHint[pick.w]=h;
+  try{localStorage.setItem('impostor-used',JSON.stringify(used));localStorage.setItem('impostor-hints',JSON.stringify(lastHint))}catch(e){}
+  const st=R.streak||{},nImp=Math.min(c.imp||1,Math.max(1,Math.floor((ps.length-1)/2)));
+  const cand=[...ps],imps={};
+  for(let k=0;k<nImp;k++){
+    const w=cand.map(i=>[1,.25,.06][Math.min(st[i]||0,2)]);
+    let r=rand()*w.reduce((a,b)=>a+b,0),j=0;
+    while(j<cand.length-1&&(r-=w[j])>0)j++;
+    imps[cand[j]]=true;cand.splice(j,1);
+  }
+  const ns={};ps.forEach(i=>{ns[i]=imps[i]?(st[i]||0)+1:0});
+  try{
+    await NET.remove('chats/'+OM.code);
+    await NET.update(RP(),{streak:ns,g:{ph:'reveal',id:Math.random().toString(36).slice(2,8),w:pick.w,h,k:pick.k,imps,ps,order:shuffle(ps),rd:0,ends:0,
+      c:{hint:!!c.hint,know:!!c.know,showCat:!!c.showCat,time:c.time||0,extra:c.extra||60}}});
+    sys('Nova partida! Cada um veja sua carta.');
+  }catch(e){console.error(e)}
+  OM.pend=false;
+}
+function hostTick(){
+  if(!amHost()||!NET)return;const g=Gm();if(!g)return;
+  const now=NET.now(),al=aliveOn();
+  const once=a=>{const k=g.id+'|'+a;if(OM.lastAct===k)return false;OM.lastAct=k;return true};
+  if(g.ph==='reveal'){
+    const need=(g.ps||[]).filter(id=>P()[id]&&P()[id].on);
+    if(need.length&&need.every(id=>(g.ready||{})[id])&&once('talk1'))startTalk(g,1);
+  }else if(g.ph==='talk'){
+    if(!al.length)return;
+    if(al.every(id=>(g.agR||{})[id])){if(once('rev'+g.rd)){NET.update(RP()+'/g',{ph:'end',end:'rev'});sys('Todo mundo concordou: impostores revelados!')}}
+    else if(g.ends&&now>=g.ends){if(once('vote'+g.rd))startVote(null,'Acabou o tempo! Hora de votar.')}
+    else if(al.filter(id=>(g.agV||{})[id]).length>=needV(al.length)){if(once('vote'+g.rd))startVote(null,'Metade da galera pediu: hora de votar!')}
+  }else if(g.ph==='vote'){
+    const vt=g.vt||{};
+    if(((al.length&&al.every(id=>vt[id]))||now>=g.ends)&&once('tally'+g.rd+(g.tie?'t':'')))tally(g);
+  }else if(g.ph==='res'){
+    if(now>=g.ends&&once('after'+g.rd))afterRes(g);
+  }
+}
+function startTalk(g,rd){
+  const c=g.c||{},sec=rd===1?c.time:(c.extra||60);
+  NET.update(RP()+'/g',{ph:'talk',rd,ends:c.time?NET.now()+sec*1000:0,agV:null,agR:null,vt:null,tie:null,res:null});
+  if(rd===1)sys(`Valendo! ${pname((g.order||[])[0])} começa falando.`);
+  else sys(c.time?`O impostor continua entre vocês... mais ${fmtMin(sec)} de discussão.`:'O impostor continua entre vocês... continuem a discussão.');
+}
+function startVote(tie,msg){
+  NET.update(RP()+'/g',{ph:'vote',vt:null,tie:tie||null,ends:NET.now()+(tie?TIE_SEC:VOTE_SEC)*1000,agV:null,agR:null});
+  sys(msg);
+}
+function tally(g){
+  const vt=g.vt||{},al=aliveG(),cands=g.tie||al,v={};let skip=0;
+  al.forEach(id=>{const x=vt[id];if(!x)return;if(x==='_'){skip++;return}if(x!==id&&cands.includes(x))v[x]=(v[x]||0)+1});
+  const max=Math.max(0,...Object.values(v)),tops=Object.keys(v).filter(id=>v[id]===max);
+  let o=null,msg='';
+  if(!max)msg='Ninguém recebeu voto. Ninguém sai.';
+  else if(skip>=max)msg='Mais gente pulou do que votou. Ninguém sai.';
+  else if(tops.length>1){
+    if(!g.tie){startVote(tops,`Empate entre ${tops.map(pname).join(' e ')}! Desempate só entre eles.`);return}
+    msg='Empatou de novo! Ninguém sai.';
+  }else o=tops[0];
+  const upd={ph:'res',ends:NET.now()+RES_SEC*1000,res:{v,s:skip,o:o||null,msg}};
+  if(o){
+    const out=Object.assign({},g.out||{},{[o]:true}),il=Object.keys(g.imps||{}).filter(i=>!out[i]).length;
+    const inn=(g.ps||[]).filter(i=>!out[i]).length-il,imp=!!(g.imps||{})[o];
+    upd.out=out;upd.res.imp=imp;
+    upd.end=imp&&!il?'inn':inn<=il?'imp':'';
+    upd.res.msg=imp?(il?`Ainda tem ${il} impostor${il>1?'es':''} no meio de vocês...`:'Todos os impostores foram pegos!'):(upd.end?'Os impostores agora são maioria.':'Expulsaram um inocente!');
+  }
+  NET.update(RP()+'/g',upd);
+}
+function afterRes(g){
+  if(g.end){NET.update(RP()+'/g',{ph:'end'});sys(g.end==='inn'?'Inocentes venceram!':'Impostores venceram!')}
+  else startTalk(g,(g.rd||1)+1);
+}
+
 window.onAndroidBack=()=>{
-  if($('pop').classList.contains('on')){$('pop').classList.remove('on');return true}
-  if($('s-setup').classList.contains('on'))return false;
-  if($('s-res').classList.contains('on')){show('s-setup');renderSetup();return true}
-  if($('s-vote').classList.contains('on')||$('s-tally').classList.contains('on')){ask('Cancelar a votação e voltar pra discussão?',startPlayBack);return true}
-  if($('s-out').classList.contains('on'))return true;
+  const on=id=>$(id).classList.contains('on');
+  if(on('pop')){$('pop').classList.remove('on');return true}
+  if(on('s-home'))return false;
+  if(on('s-setup')){if(OM.editing){OM.editing=false;OM.scrKey='';route()}else showHome();return true}
+  if(on('s-on')){showHome();return true}
+  if(OM.code){ask('Sair da sala?',leaveRoom);return true}
+  if(on('s-res')){show('s-setup');renderSetup();return true}
+  if(on('s-vote')||on('s-tally')){ask('Cancelar a votação e voltar pra discussão?',startPlayBack);return true}
+  if(on('s-out'))return true;
   ask('Sair da partida e voltar pra configuração?',()=>{clearInterval(tInt);show('s-setup');renderSetup()});return true;
 };
-renderSetup();
+showHome();
 }
 </script>
 </body>
