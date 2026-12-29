@@ -4,3 +4,7 @@ app/build/
 local.properties
 *.iml
 .idea/
+
+# Chave de assinatura (fica nos Secrets do GitHub)
+*.keystore
+*.jks
