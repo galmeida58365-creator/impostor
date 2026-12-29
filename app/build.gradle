@@ -12,10 +12,11 @@ android {
     }
     signingConfigs {
         fixo {
-            storeFile file('impostor.keystore')
-            storePassword 'impostor123'
-            keyAlias 'impostor'
-            keyPassword 'impostor123'
+            // A chave e as senhas vêm dos Secrets do GitHub (ou do seu PC), nunca do código
+            storeFile file(System.getenv('KEYSTORE_FILE') ?: 'impostor.keystore')
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias System.getenv('KEY_ALIAS') ?: 'impostor'
+            keyPassword System.getenv('KEY_PASSWORD')
         }
     }
     buildTypes {
